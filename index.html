@@ -385,12 +385,12 @@
 
     .phone-frame {
       position: relative;
-      width: min(296px, 82vw);
-      padding: 10px;
-      border-radius: 36px;
-      background: #141C19;
+      width: min(312px, 84vw);
+      border-radius: 28px;
+      overflow: hidden;
+      background: var(--surface);
       box-shadow: var(--shadow);
-      border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+      border: 1px solid var(--line);
     }
 
     .phone-frame img {
@@ -398,46 +398,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 9 / 16;
-      border-radius: 27px;
       object-fit: cover;
-    }
-
-    .float-chip {
-      position: absolute;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      box-shadow: 0 12px 30px -10px rgba(22, 36, 31, 0.22);
-      border-radius: 16px;
-      padding: 10px 14px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      max-width: 195px;
-    }
-
-    .float-chip-top {
-      top: 28px;
-      left: -8px;
-    }
-
-    .float-chip-bottom {
-      bottom: 34px;
-      right: -8px;
-    }
-
-    .chip-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--mint);
-      color: var(--pine);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
 
     /* Section Headings */
@@ -765,10 +726,6 @@
       .nav-links {
         display: none;
       }
-
-      .float-chip {
-        display: none;
-      }
     }
   </style>
   <script>
@@ -879,14 +836,6 @@
 
         <div class="phone-stage">
           <div class="phone-glow" aria-hidden="true"></div>
-          <div class="float-chip float-chip-top" aria-hidden="true">
-            <span class="chip-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
-            </span>
-            <span data-i18n="en">Adaptive Daily Plan</span>
-            <span data-i18n="ru">Дневной план</span>
-          </div>
-
           <div class="phone-frame">
             <img
               id="hero-screen"
@@ -897,14 +846,6 @@
               fetchpriority="high"
               width="1080"
               height="1920">
-          </div>
-
-          <div class="float-chip float-chip-bottom" aria-hidden="true">
-            <span class="chip-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
-            </span>
-            <span data-i18n="en">100% On-Device</span>
-            <span data-i18n="ru">100% на устройстве</span>
           </div>
         </div>
       </div>
