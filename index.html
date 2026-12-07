@@ -3,42 +3,1225 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mentra — by Kanso Studio</title>
+  <meta name="color-scheme" content="light dark">
+  <title>Mentra — Brain &amp; Speech Trainer | Kanso Studio</title>
+  <meta name="description" content="Turn scrolling into short offline workouts for speech, memory, eyes, and neuro-gym coordination across 10 languages. Built by Kanso Studio.">
+  <link rel="icon" type="image/png" href="assets/mentra-icon.png">
+  <link rel="apple-touch-icon" href="assets/mentra-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mentra — Brain &amp; Speech Trainer">
+  <meta property="og:description" content="Less scrolling. More growth. Short offline workouts for speech, memory, eyes &amp; neuro-gym across 10 languages.">
+  <meta property="og:url" content="https://kansostudio.github.io/mentra/">
+  <meta property="og:image" content="https://kansostudio.github.io/mentra/assets/mentra-icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg: #FAF8F3; --card: #FFFFFF; --ink: #1B241E; --muted: #58635B; --pine: #1E5A46; --pine-soft: #E8F2EE; --line: #E5E1D6; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: #121714; --card: #1A211D; --ink: #F2F0EA; --muted: #A6B0A9; --pine: #64C29B; --pine-soft: #1E332A; --line: #2B342E; }
+    :root {
+      color-scheme: light dark;
+
+      /* Light palette — Mentra Paper / Ink / Pine */
+      --bg-light: #FAF8F3;
+      --surface-light: #FFFFFF;
+      --soft-light: #F1EFE8;
+      --ink-light: #16241F;
+      --subtle-light: #3F4E47;
+      --muted-light: #5D6D65;
+      --pine-light: #1D4D3E;
+      --pine-hover-light: #163C30;
+      --on-pine-light: #F7FAF8;
+      --mint-light: #DFF0E7;
+      --line-light: #E6E2D8;
+      --lime-light: #EAF2E1;
+      --sky-light: #E4EFF5;
+      --lavender-light: #ECE9F7;
+      --peach-light: #F7EAE2;
+      --hero-bg-light: #194336;
+      --shadow-light: 0 24px 56px -18px rgba(22, 36, 31, 0.16);
+
+      /* Dark palette — Mentra Deep Forest */
+      --bg-dark: #101714;
+      --surface-dark: #17221E;
+      --soft-dark: #1F2D28;
+      --ink-dark: #EFF4F1;
+      --subtle-dark: #C3D0C9;
+      --muted-dark: #93A59C;
+      --pine-dark: #63C49E;
+      --pine-hover-dark: #7AD2AF;
+      --on-pine-dark: #0D1B16;
+      --mint-dark: #1D372E;
+      --line-dark: #273731;
+      --lime-dark: #1D2C22;
+      --sky-dark: #1A2930;
+      --lavender-dark: #232132;
+      --peach-dark: #2E231D;
+      --hero-bg-dark: #16382D;
+      --shadow-dark: 0 28px 64px -18px rgba(0, 0, 0, 0.55);
+
+      /* Fallback defaults (light) */
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --soft: var(--soft-light);
+      --ink: var(--ink-light);
+      --subtle: var(--subtle-light);
+      --muted: var(--muted-light);
+      --pine: var(--pine-light);
+      --pine-hover: var(--pine-hover-light);
+      --on-pine: var(--on-pine-light);
+      --mint: var(--mint-light);
+      --line: var(--line-light);
+      --lime: var(--lime-light);
+      --sky: var(--sky-light);
+      --lavender: var(--lavender-light);
+      --peach: var(--peach-light);
+      --hero-bg: var(--hero-bg-light);
+      --shadow: var(--shadow-light);
+
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      accent-color: var(--pine);
     }
-    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-    main { max-width: 680px; margin: 0 auto; padding: 48px 20px 64px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px 28px; }
-    .badge { display: inline-block; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--pine); background: var(--pine-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
-    h1 { margin: 0 0 8px; font-size: 2.1rem; color: var(--pine); }
-    p { margin: 0 0 18px; color: var(--muted); }
-    .links { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-    a.btn { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; font-weight: 600; transition: border-color 0.15s ease; }
-    a.btn:hover { border-color: var(--pine); color: var(--pine); }
-    .footer { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--muted); }
-    .footer a { color: var(--pine); text-decoration: none; }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --soft: var(--soft-dark);
+        --ink: var(--ink-dark);
+        --subtle: var(--subtle-dark);
+        --muted: var(--muted-dark);
+        --pine: var(--pine-dark);
+        --pine-hover: var(--pine-hover-dark);
+        --on-pine: var(--on-pine-dark);
+        --mint: var(--mint-dark);
+        --line: var(--line-dark);
+        --lime: var(--lime-dark);
+        --sky: var(--sky-dark);
+        --lavender: var(--lavender-dark);
+        --peach: var(--peach-dark);
+        --hero-bg: var(--hero-bg-dark);
+        --shadow: var(--shadow-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --soft: light-dark(var(--soft-light), var(--soft-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --pine: light-dark(var(--pine-light), var(--pine-dark));
+        --pine-hover: light-dark(var(--pine-hover-light), var(--pine-hover-dark));
+        --on-pine: light-dark(var(--on-pine-light), var(--on-pine-dark));
+        --mint: light-dark(var(--mint-light), var(--mint-dark));
+        --line: light-dark(var(--line-light), var(--line-dark));
+        --lime: light-dark(var(--lime-light), var(--lime-dark));
+        --sky: light-dark(var(--sky-light), var(--sky-dark));
+        --lavender: light-dark(var(--lavender-light), var(--lavender-dark));
+        --peach: light-dark(var(--peach-light), var(--peach-dark));
+        --hero-bg: light-dark(var(--hero-bg-light), var(--hero-bg-dark));
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Language switching */
+    html[data-lang="en"] [data-i18n="ru"] { display: none !important; }
+    html[data-lang="ru"] [data-i18n="en"] { display: none !important; }
+
+    .container {
+      width: min(1100px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-studio {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--pine);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      background: var(--soft);
+      border: 1px solid var(--line);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--pine);
+      color: var(--on-pine);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: 48px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pine);
+      background: var(--mint);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 20px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pine);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(2.55rem, 5vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--pine);
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+      color: var(--subtle);
+      max-width: 540px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-primary {
+      background: var(--pine);
+      color: var(--on-pine);
+    }
+
+    .btn-primary:hover {
+      background: var(--pine-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--pine);
+      color: var(--pine);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Hero Phone Showcase */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px 0;
+    }
+
+    .phone-glow {
+      position: absolute;
+      width: min(360px, 85%);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--pine) 18%, transparent) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(296px, 82vw);
+      padding: 10px;
+      border-radius: 36px;
+      background: #141C19;
+      box-shadow: var(--shadow);
+      border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 27px;
+      object-fit: cover;
+    }
+
+    .float-chip {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px -10px rgba(22, 36, 31, 0.22);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 195px;
+    }
+
+    .float-chip-top {
+      top: 28px;
+      left: -8px;
+    }
+
+    .float-chip-bottom {
+      bottom: 34px;
+      right: -8px;
+    }
+
+    .chip-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--mint);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Section Headings */
+    section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--pine);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.9rem, 3.4vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    /* 4 Pillars Bento Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      border: 1px solid color-mix(in srgb, var(--ink) 6%, transparent);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tone-lime { background: var(--lime); }
+    .tone-lavender { background: var(--lavender); }
+    .tone-sky { background: var(--sky); }
+    .tone-peach { background: var(--peach); }
+
+    .pillar-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface) 75%, transparent);
+      color: var(--pine);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pillar-card h3 {
+      margin: 2px 0 0;
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-card p {
+      margin: 0;
+      color: var(--subtle);
+      font-size: 0.94rem;
+    }
+
+    .pillar-list {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      color: var(--subtle);
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Smart Reminders Spotlight Card */
+    .spotlight {
+      position: relative;
+      overflow: hidden;
+      background: var(--hero-bg);
+      color: #F4F8F6;
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .spotlight::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      top: -120px;
+      right: -120px;
+      pointer-events: none;
+    }
+
+    .spotlight .eyebrow {
+      color: #AEEAD0;
+    }
+
+    .spotlight h2 {
+      color: #FFFFFF;
+    }
+
+    .spotlight p {
+      color: rgba(244, 248, 246, 0.84);
+      margin: 0 0 18px;
+    }
+
+    .spotlight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spotlight-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.12);
+      color: #F4F8F6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .spotlight-phone {
+      display: flex;
+      justify-content: center;
+    }
+
+    .spotlight-phone .phone-frame {
+      width: min(250px, 72vw);
+    }
+
+    /* Screenshot Gallery */
+    .gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+    }
+
+    .shot-card {
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      display: block;
+      object-fit: cover;
+      background: var(--soft);
+    }
+
+    .shot-caption {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    /* Highlights / Trust Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .trust-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .trust-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .lang-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .lang-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--soft);
+      color: var(--subtle);
+      border: 1px solid var(--line);
+    }
+
+    /* Bottom CTA Card */
+    .final-cta {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 40px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .final-cta p {
+      margin: 0;
+      max-width: 560px;
+      color: var(--muted);
+    }
+
+    .final-cta .cta-row {
+      justify-content: center;
+      margin: 8px 0 0;
+    }
+
+    .beta-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0 48px;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--pine);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .disclaimer {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .spotlight,
+      .pillars-grid,
+      .trust-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 32px 0 44px;
+      }
+
+      .spotlight {
+        padding: 28px 22px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .float-chip {
+        display: none;
+      }
+    }
   </style>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var qLang = (params.get("lang") || "").toLowerCase();
+      var saved = "";
+      try { saved = localStorage.getItem("mentra_site_lang") || ""; } catch (e) {}
+      var navLang = (navigator.language || "en").toLowerCase();
+      var detected = (navLang.startsWith("ru") || navLang.startsWith("kk") || navLang.startsWith("be") || navLang.startsWith("uk")) ? "ru" : "en";
+      var lang = (qLang === "ru" || qLang === "en") ? qLang : ((saved === "ru" || saved === "en") ? saved : detected);
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+    })();
+  </script>
 </head>
 <body>
-<main>
-  <div class="card">
-    <span class="badge">Kanso Studio</span>
-    <h1>Mentra</h1>
-    <p>60-second offline micro-workouts for speech, eyes, focus &amp; brain coordination across 10 languages. 100% private — zero ads, zero tracking, zero accounts.</p>
-    <p lang="ru">Короткие 60-секундные офлайн-тренировки для речи, глаз, фокуса и нейрогимнастики на 10 языках. 100% приватно — без рекламы, трекеров и аккаунтов.</p>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Mentra by Kanso Studio">
+        <img src="assets/mentra-icon.png" alt="Mentra icon" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-name">Mentra</span>
+          <span class="brand-studio">by Kanso Studio</span>
+        </span>
+      </a>
 
-    <div class="links">
-      <a class="btn" href="privacy_policy.html">Privacy Policy / Политика приватности →</a>
-      <a class="btn" href="terms_of_use.html">Terms of Use / Условия использования →</a>
-    </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#pillars">
+          <span data-i18n="en">Training</span>
+          <span data-i18n="ru">Тренировки</span>
+        </a>
+        <a href="#smart-breaks">
+          <span data-i18n="en">Smart Reminders</span>
+          <span data-i18n="ru">Умные паузы</span>
+        </a>
+        <a href="#screens">
+          <span data-i18n="en">Inside Mentra</span>
+          <span data-i18n="ru">Экраны</span>
+        </a>
+        <a href="#privacy">
+          <span data-i18n="en">Privacy</span>
+          <span data-i18n="ru">Приватность</span>
+        </a>
+      </nav>
 
-    <div class="footer">
-      Developer: <strong>Kanso Studio</strong> · Support: <a href="mailto:kansostudio.apps@gmail.com">kansostudio.apps@gmail.com</a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" id="btn-en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" id="btn-ru" aria-pressed="false">RU</button>
+      </div>
     </div>
-  </div>
-</main>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span data-i18n="en">Android · 10 Languages · 100% Offline</span>
+            <span data-i18n="ru">Android · 10 языков · Офлайн</span>
+          </div>
+
+          <h1>
+            <span data-i18n="en">Less scrolling.<br><em>More growth.</em></span>
+            <span data-i18n="ru">Меньше скроллинга.<br><em>Больше развития.</em></span>
+          </h1>
+
+          <p class="hero-sub">
+            <span data-i18n="en">Mentra is a brain and speech trainer that turns smartphone time into short daily micro-workouts for verbal agility, memory, eye relaxation, and dual-hand neuro-gym.</span>
+            <span data-i18n="ru">Mentra — тренажёр мозга и речи, который превращает время в смартфоне в короткие ежедневные тренировки для дикции, памяти, отдыха глаз и нейрогимнастики.</span>
+          </p>
+
+          <div class="cta-row">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kansostudio.mentra" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33ZM15.207 13.414l2.707 2.707-11.53 6.59 8.823-9.297Zm3.94 1.999 2.277-1.301c.768-.439.768-1.547 0-1.986l-2.277-1.302-2.61 2.295 2.61 2.294ZM6.384 1.289l11.53 6.59-2.707 2.707-8.823-9.297Z"/>
+              </svg>
+              <span data-i18n="en">Google Play</span>
+              <span data-i18n="ru">Google Play</span>
+            </a>
+
+            <a class="btn-secondary" href="mailto:kansostudio.apps@gmail.com?subject=Mentra%20Early%20Access">
+              <span data-i18n="en">Join Early Access →</span>
+              <span data-i18n="ru">Ранний доступ →</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="en">No account required</span>
+              <span data-i18n="ru">Без регистрации</span>
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="en">Works offline</span>
+              <span data-i18n="ru">Работает офлайн</span>
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              <span data-i18n="en">Adaptive Daily Plan</span>
+              <span data-i18n="ru">Адаптивный дневной план</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="float-chip float-chip-top" aria-hidden="true">
+            <span class="chip-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+            </span>
+            <span data-i18n="en">Adaptive Daily Plan</span>
+            <span data-i18n="ru">Дневной план</span>
+          </div>
+
+          <div class="phone-frame">
+            <img
+              id="hero-screen"
+              src="assets/screen_en_daily.png"
+              data-en="assets/screen_en_daily.png"
+              data-ru="assets/screen_ru_daily.png"
+              alt="Mentra Daily Plan screen"
+              fetchpriority="high"
+              width="1080"
+              height="1920">
+          </div>
+
+          <div class="float-chip float-chip-bottom" aria-hidden="true">
+            <span class="chip-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </span>
+            <span data-i18n="en">100% On-Device</span>
+            <span data-i18n="ru">100% на устройстве</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Pillars -->
+    <section id="pillars">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span data-i18n="en">Four daily pillars</span>
+            <span data-i18n="ru">Четыре направления</span>
+          </div>
+          <h2>
+            <span data-i18n="en">One calm routine for speech, mind, eyes, and coordination</span>
+            <span data-i18n="ru">Один спокойный ритм для речи, мозга, глаз и координации</span>
+          </h2>
+          <p class="section-lead">
+            <span data-i18n="en">Choose your daily pace (Light, Balanced, or Intensive), prioritize your goals, and practice in 1–2 minute sessions anywhere.</span>
+            <span data-i18n="ru">Выбирай свой темп дня (Лёгкий, Баланс или Интенсив), задавай приоритетные цели и занимайся по 1–2 минуты в любом месте.</span>
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card tone-lime">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>
+              <span data-i18n="en">Verbal Intelligence &amp; Improvisation</span>
+              <span data-i18n="ru">Речевой интеллект и импровизация</span>
+            </h3>
+            <ul class="pillar-list" data-i18n="en">
+              <li>Express ideas clearly and coherently on unexpected topics</li>
+              <li>Build stories, arguments, and crisp explanations</li>
+              <li>Sharpen diction with tongue twisters and vocabulary drills</li>
+            </ul>
+            <ul class="pillar-list" data-i18n="ru">
+              <li>Учись выражать мысли ясно и последовательно</li>
+              <li>Импровизируй, придумывай истории, аргументы и объяснения</li>
+              <li>Тренируй дикцию со скороговорками и развивай словарный запас</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card tone-lavender">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3>
+              <span data-i18n="en">Memory &amp; Thinking</span>
+              <span data-i18n="ru">Память и мышление</span>
+            </h3>
+            <ul class="pillar-list" data-i18n="en">
+              <li>Schulte tables, Memory Grid, and N-Back</li>
+              <li>Sequence recall and Odd One Out visual scan</li>
+              <li>Drills for attention, concentration, and mental speed</li>
+            </ul>
+            <ul class="pillar-list" data-i18n="ru">
+              <li>Таблицы Шульте, Сетка памяти и N-back</li>
+              <li>Запоминание последовательностей и поиск лишних элементов</li>
+              <li>Упражнения на внимание, концентрацию и скорость мышления</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card tone-sky">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>
+              <span data-i18n="en">Eye Exercises</span>
+              <span data-i18n="ru">Гимнастика для глаз</span>
+            </h3>
+            <p data-i18n="en">Take regular breaks from phones and monitors with guided drills for eye relaxation, focus shifting, mindful blinking, and smooth gaze movements.</p>
+            <p data-i18n="ru">Делай регулярные перерывы во время работы со смартфоном или компьютером: упражнения на расслабление глаз, переключение фокуса, моргание и движения взгляда.</p>
+          </article>
+
+          <article class="pillar-card tone-peach">
+            <div class="pillar-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+            </div>
+            <h3>
+              <span data-i18n="en">Neuro-Gym</span>
+              <span data-i18n="ru">Нейрогимнастика</span>
+            </h3>
+            <p data-i18n="en">Dual-hand movement combinations that engage both hemispheres of the brain to train motor coordination, concentration, task-switching speed, and interhemispheric interaction.</p>
+            <p data-i18n="ru">Различные комбинации движений обеих рук, которые задействуют оба полушария мозга и тренируют координацию, скорость переключения и процессы межполушарного взаимодействия.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Reminders Spotlight -->
+    <section id="smart-breaks">
+      <div class="container">
+        <div class="spotlight">
+          <div>
+            <div class="eyebrow">
+              <span data-i18n="en">Smart Reminders</span>
+              <span data-i18n="ru">Умные напоминания</span>
+            </div>
+            <h2>
+              <span data-i18n="en">Break endless scrolling gently — on your own terms</span>
+              <span data-i18n="ru">Мягко перебивай бесконечный скроллинг — по своим правилам</span>
+            </h2>
+            <p data-i18n="en">Choose the apps where you lose track of time. Mentra reminds you to take a useful pause with a short exercise series — plus Quiet Mode (Eyes &amp; Brain only), Quiet Hours, and a daily workout reminder that works even without Usage Access.</p>
+            <p data-i18n="ru">Выбери приложения, в которых проводишь слишком много времени. Mentra напомнит о полезной паузе и предложит короткую серию упражнений — плюс Тихий режим (глаза и мозг), Тихие часы и ежедневное напоминание без доступа к статистике использования.</p>
+            <div class="spotlight-pills">
+              <span class="spotlight-pill" data-i18n="en">Custom intervals</span>
+              <span class="spotlight-pill" data-i18n="en">Quiet Mode (Eyes &amp; Brain)</span>
+              <span class="spotlight-pill" data-i18n="en">Quiet Hours</span>
+              <span class="spotlight-pill" data-i18n="en">Home Screen Widget</span>
+              <span class="spotlight-pill" data-i18n="ru">Настраиваемые таймеры</span>
+              <span class="spotlight-pill" data-i18n="ru">Тихий режим (глаза и мозг)</span>
+              <span class="spotlight-pill" data-i18n="ru">Тихие часы</span>
+              <span class="spotlight-pill" data-i18n="ru">Виджет рабочего стола</span>
+            </div>
+          </div>
+          <div class="spotlight-phone">
+            <div class="phone-frame">
+              <img
+                class="locale-screen"
+                src="assets/screen_en_smartpause.png"
+                data-en="assets/screen_en_smartpause.png"
+                data-ru="assets/screen_ru_smartpause.png"
+                alt="Mentra Smart Reminders screen"
+                loading="lazy"
+                width="1080"
+                height="1920">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside Mentra Gallery -->
+    <section id="screens">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">
+            <span data-i18n="en">Inside the app</span>
+            <span data-i18n="ru">Внутри приложения</span>
+          </div>
+          <h2>
+            <span data-i18n="en">Calm design built for real focus</span>
+            <span data-i18n="ru">Спокойный интерфейс, который помогает сфокусироваться</span>
+          </h2>
+        </div>
+
+        <div class="gallery-track">
+          <figure class="shot-card" style="margin:0">
+            <img class="locale-screen" src="assets/screen_en_speech.png" data-en="assets/screen_en_speech.png" data-ru="assets/screen_ru_speech.png" alt="Speech improvisation exercise" loading="lazy" width="1080" height="1920">
+            <figcaption class="shot-caption">
+              <span data-i18n="en">Speech &amp; Diction</span>
+              <span data-i18n="ru">Речь и дикция</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0">
+            <img class="locale-screen" src="assets/screen_en_memory.png" data-en="assets/screen_en_memory.png" data-ru="assets/screen_ru_memory.png" alt="Memory and focus training" loading="lazy" width="1080" height="1920">
+            <figcaption class="shot-caption">
+              <span data-i18n="en">Memory &amp; Focus</span>
+              <span data-i18n="ru">Память и внимание</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0">
+            <img class="locale-screen" src="assets/screen_en_eyes.png" data-en="assets/screen_en_eyes.png" data-ru="assets/screen_ru_eyes.png" alt="Guided eye relaxation exercise" loading="lazy" width="1080" height="1920">
+            <figcaption class="shot-caption">
+              <span data-i18n="en">Eye Relaxation</span>
+              <span data-i18n="ru">Гимнастика для глаз</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card" style="margin:0">
+            <img class="locale-screen" src="assets/screen_en_neuro.png" data-en="assets/screen_en_neuro.png" data-ru="assets/screen_ru_neuro.png" alt="Dual-hand Neuro-Gym exercise" loading="lazy" width="1080" height="1920">
+            <figcaption class="shot-caption">
+              <span data-i18n="en">Neuro-Gym</span>
+              <span data-i18n="ru">Нейрогимнастика</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust, Languages & Pro -->
+    <section id="privacy">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <h3>
+              <span data-i18n="en">Private &amp; offline by design</span>
+              <span data-i18n="ru">Приватно и без интернета</span>
+            </h3>
+            <p data-i18n="en">No mandatory accounts, no cloud uploads of your sessions, and no microphone recording. Your stats and settings stay right on your phone.</p>
+            <p data-i18n="ru">Без обязательной регистрации, без отправки тренировок на сервер и без записи микрофона. Вся статистика и настройки хранятся только на твоём телефоне.</p>
+          </div>
+
+          <div class="trust-card">
+            <h3>
+              <span data-i18n="en">10 languages — mix &amp; match</span>
+              <span data-i18n="ru">10 языков — отдельно для UI и практики</span>
+            </h3>
+            <p data-i18n="en">Keep the interface in your native language while practicing speech &amp; memory in another.</p>
+            <p data-i18n="ru">Оставь интерфейс на родном языке, а речевые упражнения тренируй на другом языке.</p>
+            <div class="lang-chips" aria-label="Supported languages">
+              <span class="lang-chip">English</span>
+              <span class="lang-chip">Русский</span>
+              <span class="lang-chip">Қазақша</span>
+              <span class="lang-chip">Español</span>
+              <span class="lang-chip">Deutsch</span>
+              <span class="lang-chip">Français</span>
+              <span class="lang-chip">Português</span>
+              <span class="lang-chip">Italiano</span>
+              <span class="lang-chip">Türkçe</span>
+              <span class="lang-chip">日本語</span>
+            </div>
+          </div>
+
+          <div class="trust-card">
+            <h3>
+              <span data-i18n="en">Start free, grow with Mentra Pro</span>
+              <span data-i18n="ru">Начни бесплатно, расти с Mentra Pro</span>
+            </h3>
+            <p data-i18n="en">Core exercises stay free forever, plus a rotating Pro Exercise of the Day unlocked for 24h. Mentra Pro offers Monthly, Yearly, or one-time Lifetime access.</p>
+            <p data-i18n="ru">Базовые упражнения бесплатны навсегда, плюс каждый день открыто «Упражнение дня из Pro». В Mentra Pro доступны подписки на месяц и год, а также покупка навсегда.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section>
+      <div class="container">
+        <div class="final-cta">
+          <img src="assets/mentra-icon.png" alt="Mentra logo" width="64" height="64" loading="lazy" style="border-radius: 16px;">
+          <h2>
+            <span data-i18n="en">Make self-improvement part of your everyday life</span>
+            <span data-i18n="ru">Сделай саморазвитие частью своей повседневной жизни</span>
+          </h2>
+          <p data-i18n="en">Available for Android on Google Play. Currently welcoming early testers before our public launch — email us if you'd like early access today.</p>
+          <p data-i18n="ru">Доступно для Android в Google Play. Сейчас открыт ранний доступ для первых тестировщиков — напиши нам, если хочешь попробовать Mentra уже сегодня.</p>
+          <div class="cta-row">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.kansostudio.mentra" target="_blank" rel="noopener">
+              <span data-i18n="en">Open in Google Play →</span>
+              <span data-i18n="ru">Открыть в Google Play →</span>
+            </a>
+            <a class="btn-secondary" href="mailto:kansostudio.apps@gmail.com?subject=Mentra%20Early%20Access">
+              <span data-i18n="en">Request Early Access</span>
+              <span data-i18n="ru">Запросить ранний доступ</span>
+            </a>
+          </div>
+          <span class="beta-note">
+            <span data-i18n="en">Support: kansostudio.apps@gmail.com</span>
+            <span data-i18n="ru">Поддержка: kansostudio.apps@gmail.com</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <strong>Mentra</strong> · <span data-i18n="en">Built by</span><span data-i18n="ru">Разработано в</span> <strong>Kanso Studio</strong>
+        </div>
+        <div class="footer-links">
+          <a href="privacy_policy.html">
+            <span data-i18n="en">Privacy Policy</span>
+            <span data-i18n="ru">Политика приватности</span>
+          </a>
+          <a href="terms_of_use.html">
+            <span data-i18n="en">Terms of Use</span>
+            <span data-i18n="ru">Условия использования</span>
+          </a>
+          <a href="mailto:kansostudio.apps@gmail.com">kansostudio.apps@gmail.com</a>
+        </div>
+      </div>
+      <p class="disclaimer" data-i18n="en">This app is intended for self-guided training and general wellness. It is not a medical device and does not replace professional medical care.</p>
+      <p class="disclaimer" data-i18n="ru">Приложение предназначено для самостоятельных тренировок и общего благополучия. Оно не является медицинским изделием и не заменяет профессиональную медицинскую помощь.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btnEn = document.getElementById("btn-en");
+      var btnRu = document.getElementById("btn-ru");
+      var heroImg = document.getElementById("hero-screen");
+      var localeScreens = document.querySelectorAll("img.locale-screen");
+
+      function applyLang(lang, persist) {
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+        btnEn.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        btnRu.setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
+
+        var nextHero = heroImg.getAttribute("data-" + lang);
+        if (nextHero && heroImg.getAttribute("src") !== nextHero) {
+          heroImg.setAttribute("src", nextHero);
+        }
+        localeScreens.forEach(function (img) {
+          var src = img.getAttribute("data-" + lang);
+          if (src && img.getAttribute("src") !== src) {
+            img.setAttribute("src", src);
+          }
+        });
+
+        document.title = lang === "ru"
+          ? "Mentra — Тренажёр мозга и речи | Kanso Studio"
+          : "Mentra — Brain & Speech Trainer | Kanso Studio";
+
+        if (persist) {
+          try { localStorage.setItem("mentra_site_lang", lang); } catch (e) {}
+        }
+      }
+
+      applyLang(document.documentElement.dataset.lang || "en", false);
+      btnEn.addEventListener("click", function () { applyLang("en", true); });
+      btnRu.addEventListener("click", function () { applyLang("ru", true); });
+    })();
+  </script>
 </body>
 </html>
